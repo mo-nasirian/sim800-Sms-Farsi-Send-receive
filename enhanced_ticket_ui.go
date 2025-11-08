@@ -14,7 +14,7 @@ case "ticket":
         }
 
         // شروع container اصلی با طراحی مدرن
-        html.WriteString(`<div style="background: linear-gradient(145deg, #667eea 0%, #764ba2 100%); padding: 2px; border-radius: 24px; margin: 40px 0; box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4), 0 0 0 1px rgba(255,255,255,0.1); position: relative; overflow: hidden;">`)
+        html.WriteString(`<div style="background: linear-gradient(145deg, #667eea 0%, #764ba2 100%); padding: 2px; border-radius: clamp(12px, 3vw, 20px); margin: clamp(15px, 4vw, 30px) 0; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3); position: relative; overflow: hidden;">`)
 
         // Animated background effect
         html.WriteString(`
@@ -22,7 +22,7 @@ case "ticket":
         `)
 
         // Inner container
-        html.WriteString(`<div style="background: linear-gradient(135deg, #f8f9ff 0%, #e8eeff 100%); border-radius: 22px; padding: 35px; position: relative; backdrop-filter: blur(10px);">`)
+        html.WriteString(`<div style="background: linear-gradient(135deg, #f8f9ff 0%, #e8eeff 100%); border-radius: clamp(10px, 3vw, 18px); padding: clamp(15px, 4vw, 30px); position: relative; backdrop-filter: blur(10px);">`)
 
         // CSS استایل‌های پیشرفته
         html.WriteString(`
@@ -64,15 +64,15 @@ case "ticket":
 
         .ticket-checkbox-label {
             display: block;
-            width: 32px;
-            height: 32px;
+            width: clamp(24px, 5vw, 30px);
+            height: clamp(24px, 5vw, 30px);
             background: linear-gradient(135deg, #ffffff, #f0f0f0);
-            border: 3px solid #667eea;
+            border: 2px solid #667eea;
             border-radius: 50%;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2), inset 0 1px 2px rgba(255,255,255,0.8);
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.2);
         }
 
         .ticket-checkbox-label:hover {
@@ -94,7 +94,7 @@ case "ticket":
             left: 50%;
             transform: translate(-50%, -50%) scale(1);
             color: white;
-            font-size: 20px;
+            font-size: clamp(16px, 3.5vw, 18px);
             font-weight: bold;
             animation: fadeIn 0.3s ease-out;
         }
@@ -111,12 +111,12 @@ case "ticket":
 
         .ticket-card-content {
             background: linear-gradient(135deg, #fff9e6 0%, #ffe9b3 100%);
-            padding: 20px 15px;
-            border-radius: 16px;
+            padding: clamp(12px, 3vw, 18px) clamp(10px, 2.5vw, 15px);
+            border-radius: clamp(10px, 2.5vw, 14px);
             text-align: center;
-            border: 3px solid transparent;
+            border: 2px solid transparent;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
             position: relative;
             overflow: hidden;
         }
@@ -137,50 +137,50 @@ case "ticket":
         }
 
         .ticket-checkbox:checked ~ .ticket-card-content {
-            border: 3px solid #667eea;
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3), inset 0 0 20px rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3), inset 0 0 15px rgba(102, 126, 234, 0.1);
             background: linear-gradient(135deg, #f0f4ff 0%, #e0e9ff 100%);
         }
 
         .info-box {
             background: white;
-            padding: 16px;
-            border-radius: 14px;
+            padding: clamp(10px, 3vw, 14px);
+            border-radius: clamp(8px, 2.5vw, 12px);
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
             transition: all 0.3s ease;
             border: 1px solid rgba(102, 126, 234, 0.1);
         }
 
         .info-box:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.15);
             border-color: rgba(102, 126, 234, 0.3);
         }
 
         .section-card {
             background: white;
-            padding: 20px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            padding: clamp(12px, 3.5vw, 18px);
+            border-radius: clamp(10px, 3vw, 14px);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
             transition: all 0.3s ease;
             border: 1px solid rgba(102, 126, 234, 0.1);
         }
 
         .section-card:hover {
-            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.15);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.15);
         }
 
         .whatsapp-btn {
             display: inline-block;
             background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
             color: white;
-            padding: 18px 45px;
+            padding: clamp(12px, 3.5vw, 16px) clamp(25px, 7vw, 40px);
             border: none;
-            border-radius: 60px;
+            border-radius: 50px;
             font-weight: bold;
-            font-size: 18px;
-            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+            font-size: clamp(14px, 3.5vw, 17px);
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
@@ -206,12 +206,12 @@ case "ticket":
         }
 
         .whatsapp-btn:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 10px 35px rgba(37, 211, 102, 0.5);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
         }
 
         .whatsapp-btn:active {
-            transform: translateY(-2px) scale(1.02);
+            transform: translateY(-1px) scale(1.01);
         }
 
         .title-section {
@@ -219,21 +219,20 @@ case "ticket":
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            font-size: 28px;
+            font-size: clamp(20px, 5vw, 26px);
             font-weight: 800;
             text-align: center;
-            margin-bottom: 25px;
-            text-shadow: 0 2px 10px rgba(102, 126, 234, 0.2);
+            margin-bottom: clamp(15px, 4vw, 22px);
             animation: float 3s ease-in-out infinite;
         }
 
         .purchase-link-box {
             background: linear-gradient(135deg, #fff8e6 0%, #ffe9b3 100%);
-            padding: 20px;
-            border-radius: 16px;
-            margin-bottom: 25px;
+            padding: clamp(12px, 3.5vw, 18px);
+            border-radius: clamp(10px, 3vw, 14px);
+            margin-bottom: clamp(15px, 4vw, 22px);
             border: 2px solid #ffa726;
-            box-shadow: 0 6px 20px rgba(255, 167, 38, 0.2);
+            box-shadow: 0 4px 15px rgba(255, 167, 38, 0.2);
             transition: all 0.3s ease;
         }
 
@@ -246,12 +245,12 @@ case "ticket":
             display: inline-block;
             background: linear-gradient(135deg, #ff9800, #f57c00);
             color: white;
-            padding: 12px 30px;
-            border-radius: 30px;
+            padding: clamp(10px, 2.5vw, 12px) clamp(20px, 5vw, 28px);
+            border-radius: 25px;
             text-decoration: none;
             font-weight: bold;
-            font-size: 15px;
-            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+            font-size: clamp(13px, 3vw, 15px);
+            box-shadow: 0 3px 12px rgba(255, 152, 0, 0.3);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
@@ -273,28 +272,32 @@ case "ticket":
         }
 
         .purchase-btn:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.5);
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
         }
 
         @media (max-width: 768px) {
-            .ticket-checkbox-label {
-                width: 28px;
-                height: 28px;
-                border-width: 2px;
+            .ticket-card:hover {
+                transform: translateY(-3px) scale(1.01);
             }
 
-            .ticket-checkbox:checked + .ticket-checkbox-label:after {
-                font-size: 18px;
+            .whatsapp-btn:hover {
+                transform: translateY(-2px) scale(1.02);
             }
 
-            .title-section {
-                font-size: 22px;
+            .info-box:hover {
+                transform: translateY(-1px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ticket-card-content {
+                padding: 10px 8px;
             }
 
-            .whatsapp-btn {
-                padding: 15px 35px;
-                font-size: 16px;
+            .ticket-checkbox-wrapper {
+                top: 8px;
+                right: 8px;
             }
         }
         </style>
@@ -308,13 +311,13 @@ case "ticket":
         // نوع بلیط و رده سنی
         infoBoxes := ""
         if ticketType, ok := contentMap["ticketType"].(string); ok && ticketType != "" {
-            infoBoxes += fmt.Sprintf(`<div class="info-box"><div style="font-size: 24px; margin-bottom: 5px;">🎭</div><strong style="color: #667eea;">نوع:</strong><br><span style="font-size: 15px; color: #333;">%s</span></div>`, ticketType)
+            infoBoxes += fmt.Sprintf(`<div class="info-box"><div style="font-size: clamp(20px, 4.5vw, 24px); margin-bottom: 5px;">🎭</div><strong style="color: #667eea; font-size: clamp(13px, 3vw, 15px);">نوع:</strong><br><span style="font-size: clamp(13px, 3vw, 15px); color: #333;">%s</span></div>`, ticketType)
         }
         if ageLimit, ok := contentMap["ageLimit"].(string); ok && ageLimit != "" {
-            infoBoxes += fmt.Sprintf(`<div class="info-box"><div style="font-size: 24px; margin-bottom: 5px;">👶</div><strong style="color: #667eea;">رده سنی:</strong><br><span style="font-size: 15px; color: #333;">%s</span></div>`, ageLimit)
+            infoBoxes += fmt.Sprintf(`<div class="info-box"><div style="font-size: clamp(20px, 4.5vw, 24px); margin-bottom: 5px;">👶</div><strong style="color: #667eea; font-size: clamp(13px, 3vw, 15px);">رده سنی:</strong><br><span style="font-size: clamp(13px, 3vw, 15px); color: #333;">%s</span></div>`, ageLimit)
         }
         if infoBoxes != "" {
-            html.WriteString(`<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 25px;">`)
+            html.WriteString(`<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: clamp(10px, 2.5vw, 15px); margin-bottom: clamp(15px, 4vw, 22px);">`)
             html.WriteString(infoBoxes)
             html.WriteString(`</div>`)
         }
@@ -322,16 +325,16 @@ case "ticket":
         // سالن
         if venueMap, ok := contentMap["venue"].(bson.M); ok {
             if venue, ok := venueMap[lang].(string); ok && venue != "" {
-                html.WriteString(fmt.Sprintf(`<div class="info-box" style="margin-bottom: 20px;"><div style="font-size: 24px; margin-bottom: 5px;">📍</div><strong style="color: #667eea; font-size: 16px;">سالن:</strong><br><span style="font-size: 16px; color: #333;">%s</span></div>`, venue))
+                html.WriteString(fmt.Sprintf(`<div class="info-box" style="margin-bottom: clamp(12px, 3vw, 18px);"><div style="font-size: clamp(20px, 4.5vw, 24px); margin-bottom: 5px;">📍</div><strong style="color: #667eea; font-size: clamp(14px, 3.2vw, 16px);">سالن:</strong><br><span style="font-size: clamp(14px, 3.2vw, 16px); color: #333;">%s</span></div>`, venue))
             }
         }
 
         // لینک فروشنده اصلی
         if purchaseLink, ok := contentMap["purchaseLink"].(string); ok && purchaseLink != "" {
             html.WriteString(fmt.Sprintf(`<div class="purchase-link-box">
-                <div style="text-align: center; margin-bottom: 12px;">
-                    <div style="font-size: 28px; margin-bottom: 8px;">🏪</div>
-                    <div style="color: #e65100; font-weight: bold; font-size: 16px;">فروشنده اصلی</div>
+                <div style="text-align: center; margin-bottom: clamp(8px, 2vw, 12px);">
+                    <div style="font-size: clamp(22px, 5vw, 28px); margin-bottom: clamp(4px, 1.5vw, 8px);">🏪</div>
+                    <div style="color: #e65100; font-weight: bold; font-size: clamp(14px, 3.2vw, 16px);">فروشنده اصلی</div>
                 </div>
                 <div style="text-align: center;">
                     <a href="%s" target="_blank" rel="noopener noreferrer" class="purchase-btn">
@@ -361,13 +364,13 @@ case "ticket":
             }
 
             if len(prices) > 0 {
-                html.WriteString(`<div class="section-card" style="margin: 25px 0;">`)
-                html.WriteString(`<div style="text-align: center; margin-bottom: 20px;">
-                    <div style="font-size: 32px; margin-bottom: 8px;">💰</div>
-                    <h4 style="color: #667eea; font-size: 20px; font-weight: 700; margin: 0;">قیمت بلیط‌ها</h4>
-                    <p style="color: #666; font-size: 14px; margin-top: 8px;">برای سفارش، بلیط‌های مورد نظر را انتخاب کنید</p>
+                html.WriteString(`<div class="section-card" style="margin: clamp(15px, 4vw, 22px) 0;">`)
+                html.WriteString(`<div style="text-align: center; margin-bottom: clamp(12px, 3.5vw, 18px);">
+                    <div style="font-size: clamp(26px, 6vw, 32px); margin-bottom: clamp(4px, 1.5vw, 8px);">💰</div>
+                    <h4 style="color: #667eea; font-size: clamp(16px, 4vw, 20px); font-weight: 700; margin: 0;">قیمت بلیط‌ها</h4>
+                    <p style="color: #666; font-size: clamp(12px, 2.8vw, 14px); margin-top: clamp(4px, 1.5vw, 8px);">برای سفارش، بلیط‌های مورد نظر را انتخاب کنید</p>
                 </div>`)
-                html.WriteString(`<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;">`)
+                html.WriteString(`<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: clamp(10px, 2.5vw, 15px);">`)
 
                 for idx, price := range prices {
                     category := ""
@@ -409,8 +412,8 @@ case "ticket":
                             <label for="%s" class="ticket-checkbox-label"></label>
                         </div>
                         <div class="ticket-card-content">
-                            <div style="font-weight: 700; color: #764ba2; margin-bottom: 10px; font-size: 16px;">%s</div>
-                            <div style="font-size: 22px; font-weight: 800; background: linear-gradient(135deg, #f57c00, #ff9800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">%s %s</div>
+                            <div style="font-weight: 700; color: #764ba2; margin-bottom: clamp(6px, 2vw, 10px); font-size: clamp(13px, 3.2vw, 16px);">%s</div>
+                            <div style="font-size: clamp(18px, 4.5vw, 22px); font-weight: 800; background: linear-gradient(135deg, #f57c00, #ff9800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">%s %s</div>
                         </div>
                     </label>
                     `, checkboxId, checkboxId, category, amount, currText, checkboxId, category, amount, currText))
@@ -440,10 +443,10 @@ case "ticket":
             }
 
             if len(performers) > 0 {
-                html.WriteString(`<div class="section-card" style="margin: 25px 0; background: linear-gradient(135deg, #f5f7ff 0%, #e8ecff 100%);">`)
-                html.WriteString(`<div style="text-align: center; margin-bottom: 15px;">
-                    <div style="font-size: 32px; margin-bottom: 8px;">🎭</div>
-                    <h4 style="color: #667eea; font-size: 18px; font-weight: 700; margin: 0;">برگزارکننده و اجراکنندگان</h4>
+                html.WriteString(`<div class="section-card" style="margin: clamp(15px, 4vw, 22px) 0; background: linear-gradient(135deg, #f5f7ff 0%, #e8ecff 100%);">`)
+                html.WriteString(`<div style="text-align: center; margin-bottom: clamp(10px, 3vw, 15px);">
+                    <div style="font-size: clamp(26px, 6vw, 32px); margin-bottom: clamp(4px, 1.5vw, 8px);">🎭</div>
+                    <h4 style="color: #667eea; font-size: clamp(15px, 3.5vw, 18px); font-weight: 700; margin: 0;">برگزارکننده و اجراکنندگان</h4>
                 </div>`)
 
                 for _, performer := range performers {
@@ -460,7 +463,7 @@ case "ticket":
                     }
 
                     if perfName != "" {
-                        html.WriteString(fmt.Sprintf(`<div style="background: white; padding: 14px 20px; border-radius: 12px; margin-bottom: 10px; font-size: 15px; text-align: center; box-shadow: 0 2px 10px rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.15);"><strong style="color: #667eea;">%s:</strong> <span style="color: #333;">%s</span></div>`, perfType, perfName))
+                        html.WriteString(fmt.Sprintf(`<div style="background: white; padding: clamp(10px, 2.5vw, 14px) clamp(12px, 3.5vw, 20px); border-radius: clamp(8px, 2vw, 12px); margin-bottom: clamp(6px, 2vw, 10px); font-size: clamp(13px, 3vw, 15px); text-align: center; box-shadow: 0 2px 10px rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.15);"><strong style="color: #667eea;">%s:</strong> <span style="color: #333;">%s</span></div>`, perfType, perfName))
                     }
                 }
 
@@ -472,22 +475,22 @@ case "ticket":
         descKey := "description"
         if descMap, ok := contentMap[descKey].(bson.M); ok {
             if desc, ok := descMap[lang].(string); ok && desc != "" {
-                html.WriteString(fmt.Sprintf(`<div class="section-card" style="margin-top: 25px; line-height: 1.8;">
-                    <div style="text-align: center; margin-bottom: 15px;">
-                        <div style="font-size: 32px; margin-bottom: 8px;">📝</div>
-                        <h4 style="color: #667eea; font-size: 18px; font-weight: 700; margin: 0;">اطلاعات تکمیلی</h4>
+                html.WriteString(fmt.Sprintf(`<div class="section-card" style="margin-top: clamp(15px, 4vw, 22px); line-height: clamp(1.6, 0.2vw, 1.8);">
+                    <div style="text-align: center; margin-bottom: clamp(10px, 3vw, 15px);">
+                        <div style="font-size: clamp(26px, 6vw, 32px); margin-bottom: clamp(4px, 1.5vw, 8px);">📝</div>
+                        <h4 style="color: #667eea; font-size: clamp(15px, 3.5vw, 18px); font-weight: 700; margin: 0;">اطلاعات تکمیلی</h4>
                     </div>
-                    <p style="text-align: justify; color: #555; font-size: 15px; line-height: 1.9;">%s</p>
+                    <p style="text-align: justify; color: #555; font-size: clamp(13px, 3vw, 15px); line-height: clamp(1.7, 0.2vw, 1.9);">%s</p>
                 </div>`, desc))
             }
         }
 
         // دکمه واتساپ
         html.WriteString(fmt.Sprintf(`
-            <div style="text-align: center; margin-top: 35px;">
+            <div style="text-align: center; margin-top: clamp(20px, 5vw, 30px);">
                 <button onclick="sendToWhatsApp('%s', '%s')" class="whatsapp-btn">
-                    <span style="position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                        <span style="font-size: 24px;">📱</span>
+                    <span style="position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: clamp(6px, 1.5vw, 8px);">
+                        <span style="font-size: clamp(20px, 4.5vw, 24px);">📱</span>
                         <span>سفارش از طریق واتساپ</span>
                     </span>
                 </button>
